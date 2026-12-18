@@ -105,6 +105,14 @@ def _factor_rest(x, out):
         for p, e in sub.items():
             out[p] = out.get(p, 0) + 2 * e
         return
+    root = round(x ** (1.0 / 3.0))  # float estimate, verified exactly below
+    for cand in (root - 1, root, root + 1):
+        if cand > 0 and cand * cand * cand == x:  # perfect cube
+            sub = {}
+            _factor_rest(cand, sub)
+            for p, e in sub.items():
+                out[p] = out.get(p, 0) + 3 * e
+            return
     d = pollard(x)
     _factor_rest(d, out)
     _factor_rest(x // d, out)
